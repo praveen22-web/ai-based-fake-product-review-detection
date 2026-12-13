@@ -1,11 +1,24 @@
 # AI Fake Review Detection System
 
-An AI-powered web application that detects fake product reviews using a fine-tuned DistilBERT NLP model.  
-The system allows users to analyze individual reviews or bulk datasets and provides an interactive dashboard with analytics.
+## Streamlit Deployment
 
----
+This project is configured for deployment on Streamlit Community Cloud.
 
-# Features
+1. Push this repository to GitHub.
+2. Open Streamlit Community Cloud and create a new app.
+3. Select this repository.
+4. Set the main file path to `streamlit_app.py`.
+5. Leave environment variables blank for the default setup.
+6. Deploy.
+
+Local run:
+
+```sh
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+## Project Features
 
 ### Single Review Analysis
 Users can paste a product review and instantly receive:

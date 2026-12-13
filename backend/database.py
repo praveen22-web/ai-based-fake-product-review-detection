@@ -1,8 +1,12 @@
 from sqlalchemy import create_engine, Column, Integer, String, Float
 from sqlalchemy.orm import declarative_base, sessionmaker
+import os
 
-# SQLite database
-DATABASE_URL = "sqlite:///./reviews.db"
+# Use ephemeral /tmp storage on Vercel; use a local SQLite file otherwise.
+if os.environ.get("VERCEL"):
+    DATABASE_URL = "sqlite:////tmp/reviews.db"
+else:
+    DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./reviews.db")
 
 engine = create_engine(
     DATABASE_URL, connect_args={"check_same_thread": False}

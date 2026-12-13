@@ -51,11 +51,13 @@ app.add_middleware(
 
 # Home route
 @app.get("/")
+@app.get("/api")
 def home():
     return {"message": "Fake Review Detection API Running"}
     
 
 @app.post("/detect-review")
+@app.post("/api/detect-review")
 def detect_review(review: str, category: str = "General"):
 
     result = predict_review(review)
@@ -86,6 +88,7 @@ def detect_review(review: str, category: str = "General"):
 
 # Bulk review detection
 @app.post("/analyze-csv")
+@app.post("/api/analyze-csv")
 async def analyze_csv(file: UploadFile = File(...)):
 
     df = pd.read_csv(file.file)
@@ -136,6 +139,7 @@ async def analyze_csv(file: UploadFile = File(...)):
     }
 
 @app.get("/review-logs")
+@app.get("/api/review-logs")
 def get_review_logs():
 
     db = SessionLocal()
@@ -156,6 +160,7 @@ def get_review_logs():
     ]
 
 @app.get("/fake-review-categories")
+@app.get("/api/fake-review-categories")
 def fake_review_categories():
 
     db = SessionLocal()
